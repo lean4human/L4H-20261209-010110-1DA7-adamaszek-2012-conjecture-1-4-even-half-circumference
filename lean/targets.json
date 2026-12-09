@@ -24,6 +24,30 @@
           "value": "所列因子给出极点及其重数的上界，并为周长可被 4 整除的各圆柱网格给出一个明确的最终线性递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "m=0 gives index 1. n=0 gives f₀=1/(1−t) and h₀=1+t. n=1 requires denominator (1−t²)².",
+        "correspondence": {
+          "conclusion": "For every n a polynomial h satisfies D_nf_(4n)=h as a formal series.",
+          "correspondence": "The endpoint printed on p. 2 is 2n+6. Theorem 7.6, p. 15, specifies the product through i=n for circumference 4n, ending at 2n. Table 2 gives f₄ with a double pole at t=-1, supplied by both copies of 1−t² at n=1. Coefficient-by-coefficient comparison makes the polynomial numerator integral and multiplying by the formal unit denominator preserves the identity.",
+          "definitions": "The path-cycle product, signed count of independent sets, integer ordinary generating series, and fixed denominator reproduce the four mathematical ingredients.",
+          "hypotheses": "The source quantifier n≥0 and the series indices m≥0 are natural numbers. Section 3 takes P₀ and C₀ to be empty.",
+          "reviewer": "site-review-M3ezw2ZNz81edUQhy1p0HGd_9IewKfuRFF50oq6r6oU",
+          "scope": "Circumference 4n includes zero. The 4n+2 identity, reduced-denominator root bounds, and the necklace conjecture are distinct claims.",
+          "source_statement": "The second identity of Conjecture 1.4, arXiv:1202.1655v2, pp. 2–3, interpreted with the explicit product in Theorem 7.6, p. 15."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib.Data.Finset.Powerset and Mathlib.RingTheory.PowerSeries.Basic. The bibliographic interpretation of the denominator uses Theorems 7.5–7.6 and Table 2.",
+        "domains": "Natural-number path order m and natural-number parameter n for circumference 4n. Coefficients are in ℤ.",
+        "evidence": {
+          "audit_sha256": "2f8a8f83a532adbf3ce9e39cc32270b9b2f2311a9e23e24aa7030ea1814a711c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33adef79e22a75e68695f2c8117f081910561fa9b944b6a352630f04b2f23189"
+        },
+        "nonvacuity": "The series and allowed denominator both have constant term 1. The computed f₄ has a double pole at t=−1.",
+        "preparer": "site-publication-5472bf080f39d0887eb489520495db420911b543",
+        "reviewer": "site-review-M3ezw2ZNz81edUQhy1p0HGd_9IewKfuRFF50oq6r6oU",
+        "source_sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195",
+        "target_digest": "0ec31b1771152d75a4f40957846dbf84c7fc62565683d39bd879439b548a080e"
+      },
       "source": {
         "authors": [
           "Michal Adamaszek"
@@ -34,7 +58,7 @@
         "revision": "5472bf080f39d0887eb489520495db420911b543",
         "sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ec31b1771152d75a4f40957846dbf84c7fc62565683d39bd879439b548a080e"
     }
   }
