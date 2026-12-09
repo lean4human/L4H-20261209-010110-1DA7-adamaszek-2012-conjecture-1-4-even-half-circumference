@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices. For a finite graph $G$, let $Z(G)=\\sum_{I}(-1)^{|I|}$, where $I$ runs over all independent vertex sets of $G$, including the empty set. This is $1-\\chi(\\operatorname{Ind}(G))$.",
+      "id": "cylindrical-witten-index",
+      "lean_fragment": "∑ s ∈ independentSets, (-1 : ℤ) ^ s.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f_{4n}(t)=\\sum_{m\\geq 0}Z(P_m\\mathbin{\\square} C_{4n})t^m$",
+      "id": "ordinary-generating-series",
+      "lean_fragment": "PowerSeries.mk fun m => AdamaszekConjecture14.wittenIndex m c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{4n}(t)=\\frac{h_{4n}(t)}{(1-t^2)\\prod_{i=1}^{n}(1-t^{2(4n-3i)})}.$$",
+      "id": "explicit-denominator",
+      "lean_fragment": "∏ j ∈ Finset.range n, (1 - Polynomial.X ^ (2 * (4 * n - 3 * (j + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The displayed denominator may have common factors with the numerator.",
+      "id": "polynomial-numerator",
+      "lean_fragment": "(AdamaszekConjecture14.denominator n : PowerSeries ℤ) *\n      AdamaszekConjecture14.generatingSeries (4 * n) = (h : PowerSeries ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5472bf080f39d0887eb489520495db420911b543",
+  "reading": {
+    "en": {
+      "contribution": "For each circumference 4n the question asks for a polynomial numerator with the explicit denominator in Theorem 7.6. The endpoint printed on p. 2 is 2n+6. Theorem 7.6, p. 15, specifies the product through i=n for circumference 4n, ending at 2n. Table 2 gives f₄ with a double pole at t=-1, supplied by both copies of 1−t² at n=1.",
+      "credit": "Michał Adamaszek, printed as Michal Adamaszek in arXiv:1202.1655v2, posed the second identity of Conjecture 1.4 and proved the written implication in Theorems 7.5–7.6. TrureTuring contributors proved its necklace-return premise in Lean.",
+      "motivation": "The Witten indices of cylindrical grids for fixed circumference form a rational series. An explicit denominator determines an eventual recurrence and bounds possible pole multiplicities.",
+      "statement": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices. For a finite graph $G$, let $Z(G)=\\sum_{I}(-1)^{|I|}$, where $I$ runs over all independent vertex sets of $G$, including the empty set. This is $1-\\chi(\\operatorname{Ind}(G))$. Write $f_{4n}(t)=\\sum_{m\\geq 0}Z(P_m\\mathbin{\\square} C_{4n})t^m$, where $\\square$ is the Cartesian graph product. For every integer $n\\geq 0$, does there exist a polynomial $h_{4n}(t)$ such that\n\n$$f_{4n}(t)=\\frac{h_{4n}(t)}{(1-t^2)\\prod_{i=1}^{n}(1-t^{2(4n-3i)})}.$$\n\nThe displayed denominator may have common factors with the numerator.",
+      "title": "Adamaszek’s Conjecture 1.4 on the denominator for cylinders of circumference 4n"
+    },
+    "zh": {
+      "contribution": "本题询问每个周长 4n 的生成函数是否有多项式分子及指定分母。第 2 页展示式的末项指数印作 2n+6。题面采用第 15 页定理 7.6 证明中的明确上限 i=n，末项指数是 2n。附录表 2 的 f₄ 在 t=−1 有二阶极点，对应 n=1 时分母的两个 1−t² 因子。",
+      "credit": "Michał Adamaszek 在 arXiv:1202.1655v2 以 Michal Adamaszek 署名，提出猜想 1.4 的第二式，并在定理 7.5–7.6 给出书面推导。TrureTuring 贡献者在 Lean 中证明了该推导所用的项链返回命题。",
+      "motivation": "固定圆柱网格的周长后，Witten 指数给出有理生成函数。指定分母可给出最终线性递推，并限制极点的重数。",
+      "statement": "设 $P_m$ 是有 $m$ 个顶点的路径图，$C_{4n}$ 是有 $4n$ 个顶点的循环图。对有限图 $G$，令 $Z(G)=\\sum_I(-1)^{|I|}$，求和遍历 $G$ 的所有独立顶点集，包括空集。这等于 $1-\\chi(\\operatorname{Ind}(G))$。令 $f_{4n}(t)=\\sum_{m\\geq 0}Z(P_m\\mathbin{\\square} C_{4n})t^m$，其中 $\\square$ 表示图的笛卡尔积。对每个整数 $n\\geq 0$，是否都存在多项式 $h_{4n}(t)$ 使得\n\n$$f_{4n}(t)=\\frac{h_{4n}(t)}{(1-t^2)\\prod_{i=1}^{n}(1-t^{2(4n-3i)})}.$$\n\n所列分母允许与分子有公因子。",
+      "title": "Adamaszek 猜想 1.4：周长为 4n 的圆柱网格生成函数的分母"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010110-1DA7-adamaszek-2012-conjecture-1-4-even-half-circumference",
+  "review_scope": {
+    "boundary_cases": "m=0 gives index 1. n=0 gives f₀=1/(1−t) and h₀=1+t. n=1 requires denominator (1−t²)².",
+    "correspondence": {
+      "conclusion": "For every n a polynomial h satisfies D_nf_(4n)=h as a formal series.",
+      "correspondence": "The endpoint printed on p. 2 is 2n+6. Theorem 7.6, p. 15, specifies the product through i=n for circumference 4n, ending at 2n. Table 2 gives f₄ with a double pole at t=-1, supplied by both copies of 1−t² at n=1. Coefficient-by-coefficient comparison makes the polynomial numerator integral and multiplying by the formal unit denominator preserves the identity.",
+      "definitions": "The path-cycle product, signed count of independent sets, integer ordinary generating series, and fixed denominator reproduce the four mathematical ingredients.",
+      "hypotheses": "The source quantifier n≥0 and the series indices m≥0 are natural numbers. Section 3 takes P₀ and C₀ to be empty.",
+      "reviewer": "site-review-M3ezw2ZNz81edUQhy1p0HGd_9IewKfuRFF50oq6r6oU",
+      "scope": "Circumference 4n includes zero. The 4n+2 identity, reduced-denominator root bounds, and the necklace conjecture are distinct claims.",
+      "source_statement": "The second identity of Conjecture 1.4, arXiv:1202.1655v2, pp. 2–3, interpreted with the explicit product in Theorem 7.6, p. 15."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib.Data.Finset.Powerset and Mathlib.RingTheory.PowerSeries.Basic. The bibliographic interpretation of the denominator uses Theorems 7.5–7.6 and Table 2.",
+    "domains": "Natural-number path order m and natural-number parameter n for circumference 4n. Coefficients are in ℤ.",
+    "nonvacuity": "The series and allowed denominator both have constant term 1. The computed f₄ has a double pole at t=−1.",
+    "preparer": "site-publication-5472bf080f39d0887eb489520495db420911b543",
+    "reviewer": "site-review-M3ezw2ZNz81edUQhy1p0HGd_9IewKfuRFF50oq6r6oU",
+    "source_sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195",
+    "target_digest": "0ec31b1771152d75a4f40957846dbf84c7fc62565683d39bd879439b548a080e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Adamaszek"
+    ],
+    "locator": "§1, Conjecture 1.4, the f_(4n) formula (printed p. 2), and the decreasing-exponent convention (p. 3)",
+    "path": "README.md",
+    "prior_credit": "Adamaszek proves in Theorems 7.5–7.6 that the necklace cycle bound in Conjecture 7.4 implies the displayed denominator formula. TrureTuring contributors supply that bound in the pinned Lean declaration HardSquareNecklacePeriod.result. Together these give an affirmative mathematical answer. The passage from necklace periods to the cylindrical-grid generating series is currently supplied by the paper.",
+    "revision": "5472bf080f39d0887eb489520495db420911b543",
+    "sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195"
+  },
+  "source_digest": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195",
+  "sources": {
+    "README.md": {
+      "sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- Adjacency in the Cartesian product of a path and a cyclic column graph. -/\ndef AdamaszekConjecture14.cylinderAdjacent {m c : ℕ}\n    (v w : Fin m × Fin c) : Prop :=\n  (v.2 = w.2 ∧ (v.1.val + 1 = w.1.val ∨ w.1.val + 1 = v.1.val)) ∨\n    (v.1 = w.1 ∧ ((v.2.val + 1) % c = w.2.val ∨ (w.2.val + 1) % c = v.2.val))\n\n/-- The signed sum over the independent vertex sets, including the empty set. -/\nnoncomputable def AdamaszekConjecture14.wittenIndex (m c : ℕ) : ℤ := by\n  classical\n  let vertices : Finset (Fin m × Fin c) := Finset.univ\n  let independentSets := vertices.powerset.filter fun s =>\n    ∀ v ∈ s, ∀ w ∈ s, ¬ AdamaszekConjecture14.cylinderAdjacent v w\n  exact ∑ s ∈ independentSets, (-1 : ℤ) ^ s.card\n\nnoncomputable def AdamaszekConjecture14.generatingSeries (c : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun m => AdamaszekConjecture14.wittenIndex m c\n\n/-- For circumference `4 * n`, index the factors of Theorem 7.6 by `i = j + 1`. -/\nnoncomputable def AdamaszekConjecture14.denominator (n : ℕ) : Polynomial ℤ :=\n  (1 - Polynomial.X ^ 2) *\n    ∏ j ∈ Finset.range n, (1 - Polynomial.X ^ (2 * (4 * n - 3 * (j + 1))))\n\n/-- Adamaszek, Conjecture 1.4, the `f_(4n)` identity. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ h : Polynomial ℤ,\n    (AdamaszekConjecture14.denominator n : PowerSeries ℤ) *\n      AdamaszekConjecture14.generatingSeries (4 * n) = (h : PowerSeries ℤ)\n",
+    "state": "preparing",
+    "target_digest": "0ec31b1771152d75a4f40957846dbf84c7fc62565683d39bd879439b548a080e"
+  },
+  "target_id": "proposition"
+}

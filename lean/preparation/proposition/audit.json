@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 or n=0 the product graph is empty and the signed count is 1. A positive circumference is at least 4.",
+      "clause": "cylindrical-witten-index",
+      "conclusion": "Each independent set, including the empty set, contributes (−1) raised to its cardinality.",
+      "definitions": "The cylinder has vertices Fin m × Fin (4*n), with adjacency in one coordinate at a time. The signed count of independent sets equals 1−χ by the simplicial face formula.",
+      "dependencies": "Uses row adjacency by unit difference, cycle adjacency modulo circumference, and the filtered powerset.",
+      "hypotheses": "The source specifies Cartesian adjacency and includes the empty P₀ and C₀.",
+      "nonvacuity": "Empty graphs contribute the empty independent set with weight 1. Positive dimensions admit singleton independent sets.",
+      "quantifiers": "The coefficient graph is defined for every path order m≥0 and every circumference 4n with n≥0.",
+      "scope_and_credit": "Michal Adamaszek defines the hard-square Witten index in Section 1, p. 2, and the empty graphs in Section 3, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient equals 1. At n=0 all coefficients are 1, giving 1/(1−t).",
+      "clause": "ordinary-generating-series",
+      "conclusion": "The resulting formal series is the source's f_(4n).",
+      "definitions": "PowerSeries.mk places the signed count in the coefficient with natural-number index m.",
+      "dependencies": "Uses AdamaszekConjecture14.wittenIndex and the coefficient constructor of integer power series.",
+      "hypotheses": "Path length starts at zero. The final target specializes the circumference to 4n.",
+      "nonvacuity": "Each circumference defines an actual coefficient sequence and its first term is 1.",
+      "quantifiers": "There is one ordinary series for each circumference. Its coefficient at t^m is specified for every m≥0.",
+      "scope_and_credit": "Section 1, p. 2, defines f_c as the column generating series with m the path order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the product is empty and at n=1 it contributes the second factor 1−t². For i≤n and positive n every exponent is positive.",
+      "clause": "explicit-denominator",
+      "conclusion": "The denominator in the target is the explicit product from the author's derivation.",
+      "definitions": "The prefactor is 1−t² and the product has factors 1−t^(2(4n−3i)).",
+      "dependencies": "Uses Finset.range n, natural subtraction within its nonnegative range, and integer polynomial operations.",
+      "hypotheses": "The circumference is c=4n. Theorem 7.6 uses g_(i,c)=c−3i under Conjecture 7.4, with floor(c/4)=n.",
+      "nonvacuity": "The polynomial has constant coefficient 1, so it is invertible as a formal series.",
+      "quantifiers": "For every n≥0 the product runs over i=1 through n, using j=i−1 in Lean.",
+      "scope_and_credit": "The endpoint printed on p. 2 is 2n+6. Theorem 7.6, p. 15, specifies the product through i=n for circumference 4n, ending at 2n. Table 2 gives f₄ with a double pole at t=-1, supplied by both copies of 1−t² at n=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the polynomial numerator is 1+t.",
+      "clause": "polynomial-numerator",
+      "conclusion": "The full product of the specified denominator and the generating series is polynomial. A characteristic-zero polynomial numerator therefore has integer coefficients.",
+      "definitions": "The quotient is interpreted at t=0. Multiplying by the unit denominator gives the power-series equality in wishpool_target_prop.",
+      "dependencies": "Uses the natural embedding of integer polynomials into integer power series.",
+      "hypotheses": "The numerator may share factors with the specified denominator. The coefficients of D_nf_(4n) are integral.",
+      "nonvacuity": "The denominator and the series each have constant coefficient 1, so an admissible numerator also has constant coefficient 1.",
+      "quantifiers": "For every n : ℕ there exists a polynomial numerator h for that n.",
+      "scope_and_credit": "The source asks for some polynomials h_n. Theorems 7.5–7.6 supply the written implication from the necklace return conjecture. HardSquareNecklacePeriod.result at TrureTuring 780a0667dd08f5c8c192a3aac162200c3af08b9a supplies the premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33adef79e22a75e68695f2c8117f081910561fa9b944b6a352630f04b2f23189",
+  "repository": "lean4human/L4H-20261209-010110-1DA7-adamaszek-2012-conjecture-1-4-even-half-circumference",
+  "reviewer_operation": "site-review-M3ezw2ZNz81edUQhy1p0HGd_9IewKfuRFF50oq6r6oU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the source geometry, the Witten index and its series, the complete specified denominator, and the polynomial numerator with the full n≥0 quantifier. The endpoint printed on p. 2 is 2n+6. Theorem 7.6, p. 15, specifies the product through i=n for circumference 4n, ending at 2n. Table 2 gives f₄ with a double pole at t=-1, supplied by both copies of 1−t² at n=1. The fixed target uses the product supplied by the author's derivation, and includes the empty graph convention on p. 4. The closed formula at n=0 and the second factor at n=1 check both ends of the indexing.",
+  "source_digest": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195",
+  "target_id": "proposition"
+}
