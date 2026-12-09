@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010110-1DA7-adamaszek-2012-conjecture-1-4-even-half-circumference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_m$ be the path on $m$ vertices and $C_{4n}$ the cycle on $4n$ vertices. For a finite graph $G$, let $Z(G)=\\sum_{I}(-1)^{|I|}$, where $I$ runs over all independent vertex sets of $G$, including the empty set. This is $1-\\chi(\\operatorname{Ind}(G))$. Write $f_{4n}(t)=\\sum_{m\\geq 0}Z(P_m\\mathbin{\\square} C_{4n})t^m$, where $\\square$ is the Cartesian graph product. For every integer $n\\geq 0$, does there exist a polynomial $h_{4n}(t)$ such that\n\n$$f_{4n}(t)=\\frac{h_{4n}(t)}{(1-t^2)\\prod_{i=1}^{n}(1-t^{2(4n-3i)})}.$$\n\nThe displayed denominator may have common factors with the numerator.",
+          "title": "Adamaszek’s Conjecture 1.4 on the denominator for cylinders of circumference 4n",
+          "value": "The displayed factors would bound the poles and their multiplicities and give a specific eventual linear recurrence for each circumference divisible by four."
+        },
+        "zh": {
+          "statement": "设 $P_m$ 是有 $m$ 个顶点的路径图，$C_{4n}$ 是有 $4n$ 个顶点的循环图。对有限图 $G$，令 $Z(G)=\\sum_I(-1)^{|I|}$，求和遍历 $G$ 的所有独立顶点集，包括空集。这等于 $1-\\chi(\\operatorname{Ind}(G))$。令 $f_{4n}(t)=\\sum_{m\\geq 0}Z(P_m\\mathbin{\\square} C_{4n})t^m$，其中 $\\square$ 表示图的笛卡尔积。对每个整数 $n\\geq 0$，是否都存在多项式 $h_{4n}(t)$ 使得\n\n$$f_{4n}(t)=\\frac{h_{4n}(t)}{(1-t^2)\\prod_{i=1}^{n}(1-t^{2(4n-3i)})}.$$\n\n所列分母允许与分子有公因子。",
+          "title": "Adamaszek 猜想 1.4：周长为 4n 的圆柱网格生成函数的分母",
+          "value": "所列因子给出极点及其重数的上界，并为周长可被 4 整除的各圆柱网格给出一个明确的最终线性递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Adamaszek"
+        ],
+        "locator": "§1, Conjecture 1.4, the f_(4n) formula (printed p. 2), and the decreasing-exponent convention (p. 3)",
+        "path": "README.md",
+        "prior_credit": "Adamaszek proves in Theorems 7.5–7.6 that the necklace cycle bound in Conjecture 7.4 implies the displayed denominator formula. TrureTuring contributors supply that bound in the pinned Lean declaration HardSquareNecklacePeriod.result. Together these give an affirmative mathematical answer. The passage from necklace periods to the cylindrical-grid generating series is currently supplied by the paper.",
+        "revision": "5472bf080f39d0887eb489520495db420911b543",
+        "sha256": "47c70f6c64758ae8966f5622d4adf204c467bd93489b0f3345a0cc3993b8b195"
+      },
+      "state": "preparing",
+      "target_digest": "0ec31b1771152d75a4f40957846dbf84c7fc62565683d39bd879439b548a080e"
+    }
+  }
 }
